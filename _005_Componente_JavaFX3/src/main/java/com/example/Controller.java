@@ -25,6 +25,12 @@ public class Controller extends Application {
         TarjetaProducto t1 = new TarjetaProducto("Portátil Pro", 799.00);
         t1.setImagen("/portatil.jpg");
 
+        // Guardar estado de t1
+        EstadoTarjeta et = new EstadoTarjeta(t1.getNombre(), t1.getPrecio(), t1.getProductQuantity(), true, "/portatil.jpg");
+        et.guardarEstado("./tarjeta1.ser");
+        
+        // Cargar estado de t1
+        
         TarjetaProducto t2 = new TarjetaProducto("Monitor 27\"", 289.00);
         t2.setImagen("/monitor.jpg");
 

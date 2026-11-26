@@ -24,7 +24,7 @@ public class Controller extends Application {
         // Crear varias tarjetas de productos
         TarjetaProducto t1 = new TarjetaProducto("Portátil Pro", 799.00);
         t1.setImagen("/portatil.jpg");
-
+        
         TarjetaProducto t2 = new TarjetaProducto("Monitor 27\"", 289.00);
         t2.setImagen("/monitor.jpg");
 
@@ -34,7 +34,7 @@ public class Controller extends Application {
         // Añadir las tarjetas al contenedor
         contenedor.getChildren().addAll(t1, t2, t3);
         anchorContainer.getChildren().addAll(c1, contenedor);
-
+        
         // Escena y ventana
         Scene escena = new Scene(anchorContainer);
         stage.setTitle("Catálogo de productos");

@@ -157,4 +157,14 @@ public class TarjetaProducto extends VBox {
 	public int getProductQuantity() {
 		return sc.getQuantity();
 	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public double getPrecio() {
+		return precio;
+	}
+
+	
 }

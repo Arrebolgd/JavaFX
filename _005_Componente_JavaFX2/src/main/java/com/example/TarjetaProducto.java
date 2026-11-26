@@ -115,6 +115,46 @@ public class TarjetaProducto extends VBox {
 		fondoES();
 	}
 
+	public double getWIDTH() {
+		return WIDTH;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public double getPrecio() {
+		return precio;
+	}
+
+	public ImageView getImgProducto() {
+		return imgProducto;
+	}
+
+	public Label getLblNombre() {
+		return lblNombre;
+	}
+
+	public Label getLblPrecio() {
+		return lblPrecio;
+	}
+
+	public Separator getSeparador() {
+		return separador;
+	}
+
+	public Button getBtnVer() {
+		return btnVer;
+	}
+
+	public SelectorCantidad getSc() {
+		return sc;
+	}
+
+	public ProductoCarritoListener getOnProductoAdded() {
+		return onProductoAdded;
+	}
+
 	private void fondoES() {
 		this.setOnMouseEntered(_ -> {
 			this.setStyle(
