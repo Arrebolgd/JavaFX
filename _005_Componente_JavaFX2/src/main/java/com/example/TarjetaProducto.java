@@ -1,7 +1,6 @@
 package com.example;
 
 import java.io.InputStream;
-import java.util.function.Consumer;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -107,7 +106,9 @@ public class TarjetaProducto extends VBox {
 
 		// Evento de clic del botón
 		this.btnVer.setOnAction(_ -> {
-			this.getProductQuantity();
+			if (this.onProductoAdded != null) {
+				this.onProductoAdded.onProductoAgregado(this.nombre, this.precio, this.sc.getQuantity());
+			}
 		});
 
 		// Añadir todos los controles al VBox en orden
@@ -153,6 +154,10 @@ public class TarjetaProducto extends VBox {
 
 	public ProductoCarritoListener getOnProductoAdded() {
 		return onProductoAdded;
+	}
+
+	public void setOnProductoAdded(ProductoCarritoListener onProductoAdded) {
+		this.onProductoAdded = onProductoAdded;
 	}
 
 	private void fondoES() {

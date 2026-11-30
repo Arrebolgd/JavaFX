@@ -29,6 +29,7 @@ public class CarritoCompra extends HBox {
 		this.lblImpTotal = new Label();
 		this.lblProdAdded = new Label();
 		this.separador = new Separator();
+		this.separador.setOrientation(javafx.geometry.Orientation.VERTICAL);
 		
 		thisStyle();
 		
@@ -36,7 +37,7 @@ public class CarritoCompra extends HBox {
 		
 		lblStyle();
 		
-		this.getChildren().addAll(ivCarrito, lblNumProd, lblProdAdded, lblImpTotal, separador);
+		this.getChildren().addAll(ivCarrito, lblNumProd, separador, lblProdAdded, lblImpTotal);
 	}
 	
 	private void thisStyle() {
@@ -55,12 +56,11 @@ public class CarritoCompra extends HBox {
 		lblProdAdded.setStyle(style);
 		
 		this.lblNumProd.setText(String.format("Carrito: %d producto(s)", numProductos));
-		this.lblProdAdded.setText(String.format("Último producto añadido: %s", "-"));
-		this.lblImpTotal.setText(String.format("Importe total: %.2f €", importeTotal));
+		this.lblProdAdded.setText(String.format("Último producto añadido:\n%s", "-"));
+		this.lblImpTotal.setText(String.format("Importe total:\n%.2f €", importeTotal));
 	}
 	
 	private void mostrarImagen(String rutaImagen) {
-		this.ivCarrito = new ImageView();
 		this.ivCarrito.setFitWidth(50);
 		this.ivCarrito.setFitHeight(30);
 		this.ivCarrito.setPreserveRatio(true);
@@ -80,11 +80,13 @@ public class CarritoCompra extends HBox {
 			System.out.println("No se pudo cargar la imagen: " + rutaImagen);
 		}
 	}
-	
-	public void updateCarrito(int numProductos) {
-		this.numProductos = numProductos;
-		this.lblNumProd.setText(String.format("Carrito: %d producto(s)", numProductos));
-		this.lblProdAdded.setText(String.format("Último producto añadido: %s", "-"));
-		this.lblImpTotal.setText(String.format("Importe total: %.2f €", importeTotal));
+
+	public void agregarProducto(String nombre, double precioUnitario, int cantidad) {
+		this.numProductos += cantidad;
+		this.importeTotal += precioUnitario * cantidad;
+
+		this.lblNumProd.setText(String.format("Carrito: %d producto(s)", this.numProductos));
+		this.lblProdAdded.setText(String.format("Último producto añadido:\n%s", nombre));
+		this.lblImpTotal.setText(String.format("Importe total:\n%.2f €", this.importeTotal));
 	}
 }

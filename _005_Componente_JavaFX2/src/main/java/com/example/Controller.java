@@ -30,6 +30,12 @@ public class Controller extends Application {
 
         TarjetaProducto t3 = new TarjetaProducto("Teclado Mecánico", 99.00);
         t3.setImagen("/teclado.jpg");
+
+        // Conectar las tarjetas con el carrito mediante la interfaz funcional
+        ProductoCarritoListener listener = c1::agregarProducto;
+        t1.setOnProductoAdded(listener);
+        t2.setOnProductoAdded(listener);
+        t3.setOnProductoAdded(listener);
         
         // Añadir las tarjetas al contenedor
         contenedor.getChildren().addAll(t1, t2, t3);
