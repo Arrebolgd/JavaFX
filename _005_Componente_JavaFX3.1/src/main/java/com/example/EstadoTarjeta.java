@@ -8,7 +8,9 @@ import java.io.Serializable;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 
+@SuppressWarnings("serial")
 public class EstadoTarjeta implements Serializable{
+
 
 	private String nombre;
 	private double precio;
@@ -16,6 +18,26 @@ public class EstadoTarjeta implements Serializable{
 	private boolean botonHabilitado;
 	private String rutaImagen;
 	
+	public String getNombre() {
+		return nombre;
+	}
+
+	public double getPrecio() {
+		return precio;
+	}
+
+	public int getCantidad() {
+		return cantidad;
+	}
+
+	public boolean isBotonHabilitado() {
+		return botonHabilitado;
+	}
+
+	public String getRutaImagen() {
+		return rutaImagen;
+	}
+
 	public EstadoTarjeta() {
 		this("", 0.0, 0, false, "");
 	}
